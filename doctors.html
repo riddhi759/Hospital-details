@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctors Directory — CarePulse Medical Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="cp-topbar">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span><span class="cp-pulse-dot"></span><strong>24/7 Emergency:</strong> <a href="tel:+15550192400" class="tabular-nums">(555) 019-2400</a></span>
+      <a href="dashboard.html" class="fw-semibold text-decoration-underline"><i class="bi bi-speedometer2 me-1"></i>Staff Portal</a>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg cp-navbar sticky-top">
+    <div class="container">
+      <a class="cp-brand" href="index.html">
+        <span class="cp-brand-icon"><i class="bi bi-heart-pulse-fill"></i></span>
+        <span>CarePulse<small class="d-block fw-medium text-muted" style="font-size:0.68rem; line-height:1;">Medical Center</small></span>
+      </a>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#departments">Departments</a></li>
+          <li class="nav-item"><a class="nav-link active" href="doctors.html">Doctors</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#facilities">Facilities</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <a href="dashboard.html" class="btn btn-outline-navy btn-sm"><i class="bi bi-grid-1x2 me-1"></i>Admin Portal</a>
+          <button type="button" class="btn btn-teal btn-sm" data-open-booking><i class="bi bi-calendar2-plus me-1"></i>Book Appointment</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sub Hero -->
+  <header class="cp-page-header">
+    <div class="container">
+      <nav aria-label="breadcrumb" class="mb-2">
+        <ol class="breadcrumb small mb-0">
+          <li class="breadcrumb-item"><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+          <li class="breadcrumb-item active text-white" aria-current="page">Doctors</li>
+        </ol>
+      </nav>
+      <h1 class="display-6 mb-2">Find a Specialist</h1>
+      <p class="text-white-50 mb-0" style="max-width:580px;">Search by name, specialty, or live duty status and book your consultation directly with our medical faculty.</p>
+    </div>
+  </header>
+
+  <!-- Filter Bar & Grid -->
+  <main class="py-5">
+    <div class="container">
+      <div class="cp-card p-3 p-md-4 mb-4">
+        <div class="row g-3 align-items-end">
+          <div class="col-md-4">
+            <label for="doctorSearchInput" class="form-label">Search Doctor or Specialty</label>
+            <div class="input-group">
+              <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+              <input type="text" id="doctorSearchInput" class="form-control border-start-0" placeholder="e.g. Cardiology, Sharma...">
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <label for="doctorDeptSelect" class="form-label">Department</label>
+            <select id="doctorDeptSelect" class="form-select"></select>
+          </div>
+          <div class="col-sm-6 col-md-2">
+            <label for="doctorStatusSelect" class="form-label">Availability</label>
+            <select id="doctorStatusSelect" class="form-select">
+              <option value="">Any Status</option>
+              <option value="Available">Available</option>
+              <option value="In Consultation">In Consultation</option>
+              <option value="In Surgery">In Surgery</option>
+              <option value="Off Duty">Off Duty</option>
+            </select>
+          </div>
+          <div class="col-sm-8 col-md-2">
+            <label for="doctorSortSelect" class="form-label">Sort By</label>
+            <select id="doctorSortSelect" class="form-select">
+              <option value="rating">Highest Rated</option>
+              <option value="experience">Most Experienced</option>
+              <option value="fee-low">Lowest Fee</option>
+            </select>
+          </div>
+          <div class="col-sm-4 col-md-1">
+            <button type="button" id="doctorResetFilters" class="btn btn-outline-navy w-100" title="Reset filters">
+              <i class="bi bi-arrow-counterclockwise"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <p class="small text-muted mb-0" id="doctorCountLabel">Showing specialists</p>
+        <a href="dashboard.html#doctors" class="small fw-semibold text-decoration-none" style="color:var(--cp-teal-dark);">
+          Manage Roster in Portal <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="row g-4" id="doctorsDirectoryGrid"></div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="cp-footer mt-5">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <a class="cp-brand cp-brand-light" href="index.html">
+          <span class="cp-brand-icon"><i class="bi bi-heart-pulse-fill"></i></span>
+          <span>CarePulse Medical Center</span>
+        </a>
+        <div class="d-flex gap-4 small">
+          <a href="index.html">Home</a>
+          <a href="doctors.html">Doctors</a>
+          <a href="dashboard.html">HMS Portal</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="cp-footer-bottom">
+        © 2027 CarePulse Medical Center. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Modals -->
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 rounded-4 shadow-lg">
+        <div class="modal-header border-bottom px-4 py-3">
+          <h5 class="modal-title fw-bold mb-0">Book an Appointment</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="modalBookingForm" class="needs-validation" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="modalPatientName" class="form-label">Patient Name *</label>
+                <input type="text" class="form-control" id="modalPatientName" required placeholder="Full name">
+              </div>
+              <div class="col-md-6">
+                <label for="modalPhone" class="form-label">Phone Number *</label>
+                <input type="tel" class="form-control" id="modalPhone" required placeholder="(555) 234-5678">
+              </div>
+              <div class="col-md-6">
+                <label for="modalEmail" class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="modalEmail" placeholder="name@example.com">
+              </div>
+              <div class="col-md-6">
+                <label for="modalDepartment" class="form-label">Department *</label>
+                <select class="form-select" id="modalDepartment" required></select>
+              </div>
+              <div class="col-md-6">
+                <label for="modalDoctor" class="form-label">Doctor *</label>
+                <select class="form-select" id="modalDoctor" required></select>
+              </div>
+              <div class="col-md-3">
+                <label for="modalDate" class="form-label">Date *</label>
+                <input type="date" class="form-control" id="modalDate" required>
+              </div>
+              <div class="col-md-3">
+                <label for="modalTime" class="form-label">Time *</label>
+                <select class="form-select" id="modalTime" required>
+                  <option value="">Slot</option>
+                  <option>09:00 AM</option>
+                  <option>10:30 AM</option>
+                  <option>12:00 PM</option>
+                  <option>02:30 PM</option>
+                  <option>04:00 PM</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="modalReason" class="form-label">Reason / Symptoms</label>
+                <textarea class="form-control" id="modalReason" rows="2"></textarea>
+              </div>
+            </div>
+            <div class="d-flex justify-content-end gap-2 mt-4">
+              <button type="button" class="btn btn-outline-navy" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-teal">Confirm Booking</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="confirmationModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow-lg text-center p-4">
+        <div class="mx-auto cp-icon-box cp-icon-success mb-3" style="width:64px; height:64px; font-size:2rem; border-radius:50%;">
+          <i class="bi bi-check-lg"></i>
+        </div>
+        <h4 class="fw-bold mb-1">Appointment Requested!</h4>
+        <p class="text-muted small mb-3">Saved and synced with the CarePulse HMS Dashboard.</p>
+        <div class="bg-light border rounded-3 p-3 text-start small mb-4">
+          <div class="d-flex justify-content-between mb-1"><span class="text-muted">Ticket ID</span><strong class="tabular-nums text-navy" id="confirmApptId"></strong></div>
+          <div class="d-flex justify-content-between mb-1"><span class="text-muted">Patient</span><strong id="confirmPatient"></strong></div>
+          <div class="d-flex justify-content-between mb-1"><span class="text-muted">Doctor</span><strong id="confirmDoctor"></strong></div>
+          <div class="d-flex justify-content-between mb-1"><span class="text-muted">Department</span><strong id="confirmDept"></strong></div>
+          <div class="d-flex justify-content-between"><span class="text-muted">Date &amp; Time</span><strong class="tabular-nums" id="confirmDateTime"></strong></div>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="dashboard.html#appointments" class="btn btn-outline-navy flex-grow-1">Open Dashboard</a>
+          <button type="button" class="btn btn-teal flex-grow-1" data-bs-dismiss="modal">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="doctorProfileModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 rounded-4 shadow-lg">
+        <div class="modal-header border-0 pb-0 px-4 pt-3">
+          <h5 class="modal-title fw-bold">Specialist Profile</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4" id="profileModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

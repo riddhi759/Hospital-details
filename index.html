@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarePulse Medical Center — Modern Hospital &amp; Patient Care</title>
+  <meta name="description" content="CarePulse Medical Center offers 24/7 emergency care, specialist doctors, online appointment booking, and integrated hospital management.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="cp-topbar">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div class="d-flex align-items-center gap-3">
+        <span><span class="cp-pulse-dot"></span><strong>24/7 Emergency:</strong> <a href="tel:+15550192400" class="tabular-nums">(555) 019-2400</a></span>
+        <span class="d-none d-md-inline opacity-75"><i class="bi bi-geo-alt me-1"></i>420 Wellness Boulevard, Care District</span>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <span class="d-none d-sm-inline opacity-75"><i class="bi bi-clock me-1"></i>OPD: Mon–Sat 08:00–20:00</span>
+        <a href="dashboard.html" class="fw-semibold text-decoration-underline"><i class="bi bi-speedometer2 me-1"></i>Staff Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navbar -->
+  <nav class="navbar navbar-expand-lg cp-navbar sticky-top">
+    <div class="container">
+      <a class="cp-brand" href="index.html">
+        <span class="cp-brand-icon"><i class="bi bi-heart-pulse-fill"></i></span>
+        <span>CarePulse<small class="d-block fw-medium text-muted" style="font-size:0.68rem; line-height:1;">Medical Center</small></span>
+      </a>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#departments">Departments</a></li>
+          <li class="nav-item"><a class="nav-link" href="doctors.html">Doctors</a></li>
+          <li class="nav-item"><a class="nav-link" href="#facilities">Facilities</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <a href="dashboard.html" class="btn btn-outline-navy btn-sm">
+            <i class="bi bi-grid-1x2 me-1"></i>Admin Portal
+          </a>
+          <button type="button" class="btn btn-teal btn-sm" data-open-booking>
+            <i class="bi bi-calendar2-plus me-1"></i>Book Appointment
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="cp-hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="cp-eyebrow mb-3">
+            <i class="bi bi-shield-check"></i> JCI-Accredited Multispecialty Hospital
+          </span>
+          <h1 class="cp-hero-title mb-3">
+            Compassionate Care, <span>Smarter Hospital</span> Management
+          </h1>
+          <p class="cp-hero-subtitle mb-4">
+            Access board-certified specialists, same-day diagnostics, and seamless online appointment booking — all connected directly to our live hospital operations platform.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <button type="button" class="btn btn-teal btn-lg" data-open-booking>
+              <i class="bi bi-calendar2-check me-2"></i>Book Appointment
+            </button>
+            <a href="dashboard.html" class="btn btn-outline-navy btn-lg">
+              <i class="bi bi-speedometer2 me-2"></i>Open HMS Dashboard
+            </a>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-4 pt-2 small text-muted">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-patch-check-fill text-success fs-5"></i>
+              <span><strong>4.9/5</strong> Patient Rating</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-hospital-fill text-primary fs-5"></i>
+              <span>Available Beds: <strong class="text-dark tabular-nums" id="liveAvailableBeds">10 / 20</strong></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="position-relative px-lg-2">
+            <div class="cp-hero-media">
+              <img src="assets/images/hero-hospital.jpg" alt="Sunlit modern atrium at CarePulse Medical Center"
+                   onerror="this.style.opacity='0';">
+            </div>
+            <div class="cp-hero-float cp-hero-float-1 d-flex align-items-center gap-3">
+              <div class="cp-icon-box cp-icon-success" style="width:42px; height:42px; font-size:1.2rem;">
+                <i class="bi bi-clock-history"></i>
+              </div>
+              <div>
+                <div class="fw-bold text-dark small tabular-nums">12 min Avg. Wait</div>
+                <div class="text-muted" style="font-size:0.74rem;">Express digital triage</div>
+              </div>
+            </div>
+            <div class="cp-hero-float cp-hero-float-2 d-flex align-items-center gap-2">
+              <span class="cp-pulse-dot me-0"></span>
+              <div class="small fw-semibold text-dark">Emergency Open 24/7</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Action Cards -->
+  <section class="cp-quick-strip">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-sm-6 col-lg-3">
+          <a href="#book-appointment" class="cp-quick-card">
+            <div class="cp-icon-box cp-icon-teal"><i class="bi bi-calendar2-week"></i></div>
+            <div>
+              <div class="fw-bold text-dark">Book Visit</div>
+              <div class="small text-muted">Instant slot confirmation</div>
+            </div>
+          </a>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <a href="doctors.html" class="cp-quick-card">
+            <div class="cp-icon-box cp-icon-navy"><i class="bi bi-person-badge"></i></div>
+            <div>
+              <div class="fw-bold text-dark">Find a Doctor</div>
+              <div class="small text-muted"><span id="liveDoctorCount">6</span> senior specialists</div>
+            </div>
+          </a>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <a href="dashboard.html#beds" class="cp-quick-card">
+            <div class="cp-icon-box cp-icon-info"><i class="bi bi-grid-3x3-gap"></i></div>
+            <div>
+              <div class="fw-bold text-dark">Live Bed Status</div>
+              <div class="small text-muted">ICU, General &amp; Maternity</div>
+            </div>
+          </a>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <a href="contact.html#emergency" class="cp-quick-card">
+            <div class="cp-icon-box cp-icon-danger"><i class="bi bi-telephone-outbound-fill"></i></div>
+            <div>
+              <div class="fw-bold text-dark">Ambulance Dispatch</div>
+              <div class="small text-muted">Rapid response 24/7</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Departments Section -->
+  <section id="departments" class="cp-section">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+          <span class="cp-eyebrow mb-2"><i class="bi bi-building"></i> Clinical Specialties</span>
+          <h2 class="cp-section-title mb-1">Specialized Medical Departments</h2>
+          <p class="text-muted mb-0">Coordinated care teams backed by modern imaging and electronic patient records.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filter departments">
+          <button type="button" class="cp-chip active" data-dept-filter="all">All (8)</button>
+          <button type="button" class="cp-chip" data-dept-filter="critical">Critical &amp; Specialty</button>
+          <button type="button" class="cp-chip" data-dept-filter="family">Family &amp; Diagnostics</button>
+        </div>
+      </div>
+      <div class="row g-4" id="homeDepartmentsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Key Metrics Band -->
+  <section class="pb-5">
+    <div class="container">
+      <div class="cp-stats-band">
+        <div class="row g-4 text-center">
+          <div class="col-6 col-lg-3">
+            <div class="stat-value tabular-nums">500+</div>
+            <div class="stat-label">Inpatient Beds &amp; Suites</div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-value tabular-nums">120+</div>
+            <div class="stat-label">Board-Certified Doctors</div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-value tabular-nums">45,000+</div>
+            <div class="stat-label">Patients Treated Annually</div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-value tabular-nums">98.4%</div>
+            <div class="stat-label">Patient Satisfaction Score</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Doctors Section -->
+  <section class="cp-section cp-section-alt">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+          <span class="cp-eyebrow mb-2"><i class="bi bi-award"></i> Expert Team</span>
+          <h2 class="cp-section-title mb-1">Meet Our Lead Specialists</h2>
+          <p class="text-muted mb-0">Experienced physicians committed to clear communication and evidence-based treatment.</p>
+        </div>
+        <a href="doctors.html" class="btn btn-outline-navy">
+          View All Doctors <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </div>
+      <div class="row g-4" id="homeDoctorsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Inline Appointment Booking Section -->
+  <section id="book-appointment" class="cp-section">
+    <div class="container">
+      <div class="cp-booking-box">
+        <div class="row g-0">
+          <div class="col-lg-5">
+            <div class="cp-booking-aside d-flex flex-column justify-content-between">
+              <div>
+                <span class="badge bg-white bg-opacity-10 text-white rounded-pill px-3 py-2 mb-3">
+                  <i class="bi bi-lightning-charge me-1"></i>Real-Time Scheduling
+                </span>
+                <h2 class="h3 fw-bold text-white mb-3">Book Your Consultation in Under a Minute</h2>
+                <p class="text-white-50 mb-4">
+                  Every booking submitted here syncs immediately with the CarePulse Admin Portal so reception teams can confirm your slot and prepare your visit.
+                </p>
+                <div class="d-flex flex-column gap-3 small">
+                  <div class="d-flex align-items-start gap-3">
+                    <i class="bi bi-check-circle-fill text-info fs-5"></i>
+                    <div>
+                      <div class="fw-semibold text-white">Zero Paperwork Check-In</div>
+                      <div class="text-white-50">Receive a unique appointment ticket ID right away.</div>
+                    </div>
+                  </div>
+                  <div class="d-flex align-items-start gap-3">
+                    <i class="bi bi-shield-lock-fill text-info fs-5"></i>
+                    <div>
+                      <div class="fw-semibold text-white">Private &amp; Secure Records</div>
+                      <div class="text-white-50">Your details stay stored locally in this frontend demo.</div>
+                    </div>
+                  </div>
+                  <div class="d-flex align-items-start gap-3">
+                    <i class="bi bi-telephone-fill text-info fs-5"></i>
+                    <div>
+                      <div class="fw-semibold text-white">Need Urgent Help?</div>
+                      <div class="text-white-50 tabular-nums">Call Emergency Desk: (555) 019-2400</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 pt-4 border-top border-light border-opacity-25">
+                <a href="dashboard.html#appointments" class="btn btn-light btn-sm fw-semibold text-navy">
+                  <i class="bi bi-box-arrow-up-right me-1"></i>View Bookings in HMS Dashboard
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-7 p-4 p-md-5">
+            <h3 class="h4 fw-bold mb-1">Request an Appointment</h3>
+            <p class="text-muted small mb-4">Choose a department, preferred specialist, and time slot.</p>
+            <form id="inlineBookingForm" class="needs-validation" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="inlinePatientName" class="form-label">Full Name *</label>
+                  <input type="text" class="form-control" id="inlinePatientName" placeholder="e.g. Priya Sharma" required>
+                  <div class="invalid-feedback">Please enter the patient's name.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="inlinePhone" class="form-label">Phone Number *</label>
+                  <input type="tel" class="form-control" id="inlinePhone" placeholder="(555) 234-5678" required>
+                  <div class="invalid-feedback">Please provide a contact phone number.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="inlineEmail" class="form-label">Email Address</label>
+                  <input type="email" class="form-control" id="inlineEmail" placeholder="name@example.com">
+                  <div class="invalid-feedback">Enter a valid email address.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="inlineDepartment" class="form-label">Department *</label>
+                  <select class="form-select" id="inlineDepartment" required></select>
+                  <div class="invalid-feedback">Please choose a department.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="inlineDoctor" class="form-label">Preferred Specialist *</label>
+                  <select class="form-select" id="inlineDoctor" required></select>
+                  <div class="invalid-feedback">Please choose a doctor.</div>
+                </div>
+                <div class="col-md-3">
+                  <label for="inlineDate" class="form-label">Date *</label>
+                  <input type="date" class="form-control" id="inlineDate" required>
+                  <div class="invalid-feedback">Pick a date.</div>
+                </div>
+                <div class="col-md-3">
+                  <label for="inlineTime" class="form-label">Time *</label>
+                  <select class="form-select" id="inlineTime" required>
+                    <option value="">Slot</option>
+                    <option>09:00 AM</option>
+                    <option>10:30 AM</option>
+                    <option>12:00 PM</option>
+                    <option>02:30 PM</option>
+                    <option>04:00 PM</option>
+                    <option>05:30 PM</option>
+                  </select>
+                  <div class="invalid-feedback">Select time.</div>
+                </div>
+                <div class="col-12">
+                  <label for="inlineReason" class="form-label">Reason for Visit</label>
+                  <textarea class="form-control" id="inlineReason" rows="2" placeholder="Briefly describe symptoms or follow-up reason..."></textarea>
+                </div>
+                <div class="col-12 pt-1">
+                  <button type="submit" class="btn btn-teal btn-lg w-100">
+                    <i class="bi bi-check2-circle me-2"></i>Confirm Appointment Request
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facilities & Why Choose Us -->
+  <section id="facilities" class="cp-section cp-section-alt">
+    <div class="container">
+      <div class="text-center mx-auto mb-5" style="max-width:650px;">
+        <span class="cp-eyebrow mb-2"><i class="bi bi-stars"></i> Modern Infrastructure</span>
+        <h2 class="cp-section-title mb-2">Built for Safe, Fast &amp; Comfortable Recovery</h2>
+        <p class="text-muted mb-0">From digital diagnostics to private recovery suites, every detail supports better patient outcomes.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="cp-card p-4 h-100">
+            <div class="cp-icon-box cp-icon-info mb-3"><i class="bi bi-cpu"></i></div>
+            <h3 class="h6 fw-bold">3T MRI &amp; Digital Imaging</h3>
+            <p class="small text-muted mb-0">High-resolution scans delivered directly to your specialist with reduced radiation exposure.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="cp-card p-4 h-100">
+            <div class="cp-icon-box cp-icon-danger mb-3"><i class="bi bi-truck-front-fill"></i></div>
+            <h3 class="h6 fw-bold">24/7 Trauma &amp; Ambulance</h3>
+            <p class="small text-muted mb-0">GPS-tracked advanced life support ambulances linked to our emergency resuscitation bays.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="cp-card p-4 h-100">
+            <div class="cp-icon-box cp-icon-success mb-3"><i class="bi bi-capsule-pill"></i></div>
+            <h3 class="h6 fw-bold">Smart In-House Pharmacy</h3>
+            <p class="small text-muted mb-0">Automated inventory tracking prevents shortages across essential prescriptions and trauma kits.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="cp-card p-4 h-100">
+            <div class="cp-icon-box cp-icon-teal mb-3"><i class="bi bi-laptop"></i></div>
+            <h3 class="h6 fw-bold">Unified Admin Portal</h3>
+            <p class="small text-muted mb-0">Real-time bed allocation, billing invoices, appointment queues, and physician duty schedules.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Patient Testimonials -->
+  <section class="cp-section">
+    <div class="container">
+      <div class="text-center mx-auto mb-5" style="max-width:600px;">
+        <span class="cp-eyebrow mb-2"><i class="bi bi-chat-heart"></i> Patient Stories</span>
+        <h2 class="cp-section-title mb-2">Trusted by Families Across the City</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="cp-card cp-quote-card">
+            <div class="cp-stars mb-3" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="text-secondary flex-grow-1">"Booking with Dr. Sharma took two minutes online, and the cardiology wing had zero confusion when we arrived. Truly reassuring care."</p>
+            <div class="pt-3 border-top">
+              <div class="fw-bold text-dark small">Rajesh Menon</div>
+              <div class="text-muted" style="font-size:0.78rem;">Cardiology Patient</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="cp-card cp-quote-card">
+            <div class="cp-stars mb-3" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="text-secondary flex-grow-1">"Dr. Rodriguez made my son feel completely calm before his checkup. The pediatric floor is spotless, bright, and wonderfully organized."</p>
+            <div class="pt-3 border-top">
+              <div class="fw-bold text-dark small">Claire Alvarez</div>
+              <div class="text-muted" style="font-size:0.78rem;">Pediatrics Parent</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="cp-card cp-quote-card">
+            <div class="cp-stars mb-3" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="text-secondary flex-grow-1">"From emergency intake to my orthopedic rehab schedule and itemized billing, every team seemed effortlessly coordinated."</p>
+            <div class="pt-3 border-top">
+              <div class="fw-bold text-dark small">Samuel Brooks</div>
+              <div class="text-muted" style="font-size:0.78rem;">Orthopedics Recovery</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Emergency Banner -->
+  <section class="pb-5">
+    <div class="container">
+      <div class="p-4 p-md-5 rounded-4 text-white d-flex flex-wrap justify-content-between align-items-center gap-4"
+           style="background: linear-gradient(125deg, #b91c1c, #dc2626 55%, #0b2545);">
+        <div>
+          <span class="badge bg-white text-danger rounded-pill px-3 py-1 mb-2 fw-semibold">
+            <i class="bi bi-exclamation-triangle-fill me-1"></i>24/7 Emergency Support
+          </span>
+          <h2 class="h3 fw-bold text-white mb-1">Medical Emergency or Need an Ambulance?</h2>
+          <p class="text-white-50 mb-0">Our trauma bay and dispatch desk operate around the clock, 365 days a year.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="tel:+15550192400" class="btn btn-light btn-lg fw-bold text-danger tabular-nums">
+            <i class="bi bi-telephone-fill me-2"></i>(555) 019-2400
+          </a>
+          <a href="contact.html#emergency" class="btn btn-outline-light btn-lg">
+            Directions &amp; Dispatch
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="cp-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="cp-brand cp-brand-light mb-3" href="index.html">
+            <span class="cp-brand-icon"><i class="bi bi-heart-pulse-fill"></i></span>
+            <span>CarePulse<small class="d-block fw-normal" style="font-size:0.68rem;">Medical Center</small></span>
+          </a>
+          <p class="small mb-3 pe-lg-4">Modern multispecialty healthcare paired with real-time digital hospital operations for patients, doctors, and administrators.</p>
+          <div class="d-flex gap-2">
+            <a href="#" class="btn btn-sm btn-outline-light rounded-circle d-inline-flex align-items-center justify-content-center" style="width:34px; height:34px;" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="btn btn-sm btn-outline-light rounded-circle d-inline-flex align-items-center justify-content-center" style="width:34px; height:34px;" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="btn btn-sm btn-outline-light rounded-circle d-inline-flex align-items-center justify-content-center" style="width:34px; height:34px;" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Quick Links</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#departments">Departments</a></li>
+            <li><a href="doctors.html">Doctors Directory</a></li>
+            <li><a href="dashboard.html">HMS Admin Portal</a></li>
+            <li><a href="contact.html">Contact &amp; Map</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Departments</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="#departments">Cardiology</a></li>
+            <li><a href="#departments">Neurology</a></li>
+            <li><a href="#departments">Orthopedics</a></li>
+            <li><a href="#departments">Pediatrics</a></li>
+            <li><a href="#departments">Oncology</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6>Health Newsletter</h6>
+          <p class="small mb-3">Receive preventive wellness tips and free screening camp updates.</p>
+          <form id="newsletterForm" class="d-flex gap-2 needs-validation" novalidate>
+            <input type="email" id="newsletterEmail" class="form-control form-control-sm" placeholder="Enter your email" required>
+            <button type="submit" class="btn btn-teal btn-sm px-3">Subscribe</button>
+          </form>
+          <div class="small mt-3 opacity-75">
+            <div><i class="bi bi-geo-alt me-1"></i>420 Wellness Boulevard, Care District</div>
+            <div class="tabular-nums mt-1"><i class="bi bi-telephone me-1"></i>Emergency: (555) 019-2400</div>
+          </div>
+        </div>
+      </div>
+      <div class="cp-footer-bottom d-flex flex-wrap justify-content-between gap-2">
+        <span>© 2027 CarePulse Medical Center. Frontend Demo built with HTML, CSS &amp; Bootstrap 5.</span>
+        <div class="d-flex gap-3">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Patient Rights</a>
+          <a href="dashboard.html">Staff Login</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Booking Modal -->
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 rounded-4 shadow-lg">
+        <div class="modal-header border-bottom px-4 py-3">
+          <div>
+            <h5 class="modal-title fw-bold mb-0" id="bookingModalLabel">Book an Appointment</h5>
+            <small class="text-muted">Synced live with the CarePulse HMS Dashboard</small>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="modalBookingForm" class="needs-validation" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="modalPatientName" class="form-label">Patient Name *</label>
+                <input type="text" class="form-control" id="modalPatientName" required placeholder="Full name">
+                <div class="invalid-feedback">Please enter the patient's name.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="modalPhone" class="form-label">Phone Number *</label>
+                <input type="tel" class="form-control" id="modalPhone" required placeholder="(555) 234-5678">
+                <div class="invalid-feedback">Please provide a phone number.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="modalEmail" class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="modalEmail" placeholder="name@example.com">
+              </div>
+              <div class="col-md-6">
+                <label for="modalDepartment" class="form-label">Department *</label>
+                <select class="form-select" id="modalDepartment" required></select>
+                <div class="invalid-feedback">Select a department.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="modalDoctor" class="form-label">Doctor *</label>
+                <select class="form-select" id="modalDoctor" required></select>
+                <div class="invalid-feedback">Select a specialist.</div>
+              </div>
+              <div class="col-md-3">
+                <label for="modalDate" class="form-label">Date *</label>
+                <input type="date" class="form-control" id="modalDate" required>
+              </div>
+              <div class="col-md-3">
+                <label for="modalTime" class="form-label">Time *</label>
+                <select class="form-select" id="modalTime" required>
+                  <option value="">Slot</option>
+                  <option>09:00 AM</option>
+                  <option>10:30 AM</option>
+                  <option>12:00 PM</option>
+                  <option>02:30 PM</option>
+                  <option>04:00 PM</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="modalReason" class="form-label">Reason / Symptoms</label>
+                <textarea class="form-control" id="modalReason" rows="2" placeholder="Optional note for the doctor"></textarea>
+              </div>
+            </div>
+            <div class="d-flex justify-content-end gap-2 mt-4">
+              <button type="button" class="btn btn-outline-navy" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-teal"><i class="bi bi-check2-circle me-1"></i>Confirm Booking</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal fade" id="confirmationModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow-lg text-center p-4">
+        <div class="mx-auto cp-icon-box cp-icon-success mb-3" style="width:64px; height:64px; font-size:2rem; border-radius:50%;">
+          <i class="bi bi-check-lg"></i>
+        </div>
+        <h4 class="fw-bold mb-1">Appointment Requested!</h4>
+        <p class="text-muted small mb-3">Your booking has been saved and pushed to our Hospital Management Portal.</p>
+        <div class="bg-light border rounded-3 p-3 text-start small mb-4">
+          <div class="d-flex justify-content-between mb-1"><span class="text-muted">Ticket ID</span><strong class="tabular-nums text-navy" id="confirmApptId"></strong></div>
+          <div class="d-flex justify-content-between mb-1"><span class="text-muted">Patient</span><strong id="confirmPatient"></strong></div>
+          <div class="d-flex justify-content-between mb-1"><span class="text-muted">Doctor</span><strong id="confirmDoctor"></strong></div>
+          <div class="d-flex justify-content-between mb-1"><span class="text-muted">Department</span><strong id="confirmDept"></strong></div>
+          <div class="d-flex justify-content-between"><span class="text-muted">Date &amp; Time</span><strong class="tabular-nums" id="confirmDateTime"></strong></div>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="dashboard.html#appointments" class="btn btn-outline-navy flex-grow-1">Open Dashboard</a>
+          <button type="button" class="btn btn-teal flex-grow-1" data-bs-dismiss="modal">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Doctor Profile Modal -->
+  <div class="modal fade" id="doctorProfileModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 rounded-4 shadow-lg">
+        <div class="modal-header border-0 pb-0 px-4 pt-3">
+          <h5 class="modal-title fw-bold">Specialist Profile</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4" id="profileModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

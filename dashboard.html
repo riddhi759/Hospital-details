@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HMS Admin Portal — CarePulse Medical Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body class="cp-dash-body">
+
+  <!-- Desktop Fixed Sidebar -->
+  <aside class="cp-sidebar no-print" aria-label="Dashboard navigation">
+    <a class="cp-brand cp-brand-light mb-4 px-2" href="index.html">
+      <span class="cp-brand-icon"><i class="bi bi-heart-pulse-fill"></i></span>
+      <span>CarePulse<small class="d-block fw-normal" style="font-size:0.68rem;">HMS Admin Portal</small></span>
+    </a>
+
+    <nav class="cp-sidebar-nav flex-grow-1">
+      <div class="cp-sidebar-heading">Operations</div>
+      <button type="button" class="nav-link active" data-view-target="overview"><i class="bi bi-speedometer2"></i>Overview</button>
+      <button type="button" class="nav-link" data-view-target="appointments">
+        <i class="bi bi-calendar2-check"></i>Appointments
+        <span class="badge bg-warning text-dark rounded-pill js-badge-pending">0</span>
+      </button>
+      <button type="button" class="nav-link" data-view-target="patients"><i class="bi bi-people"></i>Patients</button>
+      <button type="button" class="nav-link" data-view-target="doctors"><i class="bi bi-person-badge"></i>Doctors Roster</button>
+
+      <div class="cp-sidebar-heading">Facility &amp; Finance</div>
+      <button type="button" class="nav-link" data-view-target="beds"><i class="bi bi-hospital"></i>Wards &amp; Beds</button>
+      <button type="button" class="nav-link" data-view-target="billing"><i class="bi bi-receipt"></i>Billing &amp; Invoices</button>
+      <button type="button" class="nav-link" data-view-target="inventory">
+        <i class="bi bi-capsule"></i>Pharmacy Stock
+        <span class="badge bg-danger rounded-pill js-badge-lowstock">0</span>
+      </button>
+    </nav>
+
+    <div class="pt-3 border-top border-light border-opacity-10 mt-3">
+      <a href="index.html" class="btn btn-sm btn-outline-light w-100 mb-2">
+        <i class="bi bi-globe me-1"></i>Public Website
+      </a>
+      <button type="button" id="btnResetDemo" class="btn btn-sm btn-link text-white-50 w-100 text-decoration-none js-reset-demo">
+        <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Demo Data
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Offcanvas Sidebar -->
+  <div class="offcanvas offcanvas-start cp-offcanvas no-print" tabindex="-1" id="mobileSidebar" aria-label="Mobile menu">
+    <div class="offcanvas-header border-bottom border-light border-opacity-10">
+      <a class="cp-brand cp-brand-light" href="index.html">
+        <span class="cp-brand-icon"><i class="bi bi-heart-pulse-fill"></i></span>
+        <span>CarePulse HMS</span>
+      </a>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <nav class="cp-sidebar-nav flex-grow-1">
+        <button type="button" class="nav-link active" data-view-target="overview"><i class="bi bi-speedometer2"></i>Overview</button>
+        <button type="button" class="nav-link" data-view-target="appointments"><i class="bi bi-calendar2-check"></i>Appointments <span class="badge bg-warning text-dark rounded-pill js-badge-pending">0</span></button>
+        <button type="button" class="nav-link" data-view-target="patients"><i class="bi bi-people"></i>Patients</button>
+        <button type="button" class="nav-link" data-view-target="doctors"><i class="bi bi-person-badge"></i>Doctors Roster</button>
+        <button type="button" class="nav-link" data-view-target="beds"><i class="bi bi-hospital"></i>Wards &amp; Beds</button>
+        <button type="button" class="nav-link" data-view-target="billing"><i class="bi bi-receipt"></i>Billing &amp; Invoices</button>
+        <button type="button" class="nav-link" data-view-target="inventory"><i class="bi bi-capsule"></i>Pharmacy Stock <span class="badge bg-danger rounded-pill js-badge-lowstock">0</span></button>
+      </nav>
+      <a href="index.html" class="btn btn-sm btn-outline-light w-100 mt-3 mb-2">Back to Website</a>
+      <button type="button" class="btn btn-sm btn-link text-white-50 w-100 text-decoration-none js-reset-demo">
+        <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Demo Data
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <div class="cp-dash-main">
+    <!-- Top Header -->
+    <header class="cp-dash-topbar d-flex flex-wrap align-items-center justify-content-between gap-3 no-print">
+      <div class="d-flex align-items-center gap-3">
+        <button type="button" class="btn btn-outline-navy btn-sm d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-label="Open menu">
+          <i class="bi bi-list fs-5"></i>
+        </button>
+        <div>
+          <h1 class="h5 fw-bold mb-0" id="dashPageTitle">Hospital Overview</h1>
+          <p class="small text-muted mb-0 d-none d-sm-block" id="dashPageSubtitle">Real-time snapshot of admissions, appointments, and facility capacity.</p>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <div class="input-group input-group-sm d-none d-md-flex" style="width:230px;">
+          <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+          <input type="text" id="dashGlobalSearch" class="form-control border-start-0" placeholder="Quick search...">
+        </div>
+
+        <div class="dropdown">
+          <button type="button" class="btn btn-light btn-sm border position-relative rounded-3" data-bs-toggle="dropdown" aria-label="Notifications">
+            <i class="bi bi-bell"></i>
+            <span id="notifDot" class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3 p-0" style="width:290px;">
+            <div class="px-3 py-2 border-bottom fw-bold small bg-light rounded-top-3">Alerts &amp; Pending Actions</div>
+            <div id="notifList"></div>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 ps-2 border-start">
+          <div class="cp-initials-sm" style="width:34px; height:34px; font-size:0.78rem;">AD</div>
+          <div class="d-none d-sm-block lh-1">
+            <div class="small fw-semibold text-dark">Admin Desk</div>
+            <div class="text-muted" style="font-size:0.7rem;">Shift Supervisor</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content Area -->
+    <main class="p-3 p-md-4 flex-grow-1">
+
+      <!-- VIEW: Overview -->
+      <section id="view-overview" class="cp-view active">
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6 col-xl-3">
+            <div class="cp-kpi-card">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="small text-muted fw-medium">Total Patients</span>
+                <span class="cp-icon-box cp-icon-info" style="width:38px; height:38px; font-size:1.1rem;"><i class="bi bi-people-fill"></i></span>
+              </div>
+              <div class="cp-kpi-value tabular-nums" id="kpiTotalPatients">0</div>
+              <div class="small text-success mt-1"><i class="bi bi-arrow-up-short"></i>Live directory count</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="cp-kpi-card">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="small text-muted fw-medium">Today's Appointments</span>
+                <span class="cp-icon-box cp-icon-teal" style="width:38px; height:38px; font-size:1.1rem;"><i class="bi bi-calendar2-week"></i></span>
+              </div>
+              <div class="cp-kpi-value tabular-nums" id="kpiTodayAppts">0</div>
+              <div class="small text-warning mt-1" id="kpiPendingApptsSub">0 pending approval</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="cp-kpi-card">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="small text-muted fw-medium">Available Beds</span>
+                <span class="cp-icon-box cp-icon-success" style="width:38px; height:38px; font-size:1.1rem;"><i class="bi bi-hospital"></i></span>
+              </div>
+              <div class="cp-kpi-value tabular-nums" id="kpiAvailableBeds">0</div>
+              <div class="small text-muted mt-1 tabular-nums" id="kpiBedRateSub">0% occupancy</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="cp-kpi-card">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="small text-muted fw-medium">Doctors On Duty</span>
+                <span class="cp-icon-box cp-icon-navy" style="width:38px; height:38px; font-size:1.1rem;"><i class="bi bi-person-badge"></i></span>
+              </div>
+              <div class="cp-kpi-value tabular-nums" id="kpiActiveDoctors">0/0</div>
+              <div class="small text-muted mt-1">Revenue collected: <strong class="text-dark tabular-nums" id="kpiRevenueValue">$0</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+          <div class="col-lg-8">
+            <div class="cp-card p-4 h-100">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                  <h2 class="h6 fw-bold mb-0">Weekly Patient Visits vs. Admissions</h2>
+                  <p class="small text-muted mb-0">Hospital throughput across the last 7 days</p>
+                </div>
+                <div class="d-flex gap-3 small">
+                  <span><span class="d-inline-block rounded-1 me-1" style="width:10px; height:10px; background:#0d9488;"></span>OPD Visits</span>
+                  <span><span class="d-inline-block rounded-1 me-1" style="width:10px; height:10px; background:#0b2545;"></span>Admissions</span>
+                </div>
+              </div>
+              <div id="overviewChartWrap"></div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="cp-card p-4 h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h6 fw-bold mb-0">Ward Occupancy</h2>
+                <button type="button" class="btn btn-sm btn-link p-0 text-decoration-none" style="color:var(--cp-teal-dark);" data-view-target="beds">Manage</button>
+              </div>
+              <div id="overviewWardWrap"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="cp-card overflow-hidden">
+              <div class="p-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+                <h2 class="h6 fw-bold mb-0">Recent Appointments</h2>
+                <button type="button" class="btn btn-teal btn-sm" data-view-target="appointments">View All</button>
+              </div>
+              <div class="table-responsive">
+                <table class="table cp-table">
+                  <thead>
+                    <tr>
+                      <th>Patient</th>
+                      <th>Department</th>
+                      <th>Doctor</th>
+                      <th>Schedule</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overviewRecentAppts"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="cp-card p-4 h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h6 fw-bold mb-0">Critical &amp; Stock Alerts</h2>
+                <span class="cp-badge cp-badge-danger" id="kpiLowStockCount">0 items</span>
+              </div>
+              <div id="overviewUrgentAlerts"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: Appointments -->
+      <section id="view-appointments" class="cp-view">
+        <div class="cp-card overflow-hidden">
+          <div class="p-3 p-md-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div class="d-flex flex-wrap gap-2 flex-grow-1">
+              <input type="text" id="apptSearch" class="form-control form-control-sm" style="max-width:250px;" placeholder="Search patient, doctor, ID...">
+              <select id="apptStatusFilter" class="form-select form-select-sm" style="max-width:170px;">
+                <option value="">All Statuses</option>
+                <option>Pending</option>
+                <option>Confirmed</option>
+                <option>Completed</option>
+                <option>Cancelled</option>
+              </select>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <span class="small text-muted tabular-nums" id="apptCount">0 appointments</span>
+              <button type="button" class="btn btn-teal btn-sm" data-bs-toggle="modal" data-bs-target="#dashApptModal">
+                <i class="bi bi-plus-lg me-1"></i>New Appointment
+              </button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table cp-table">
+              <thead>
+                <tr>
+                  <th>Patient</th>
+                  <th>Department &amp; Reason</th>
+                  <th>Doctor</th>
+                  <th>Date &amp; Time</th>
+                  <th>Status</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="apptTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: Patients -->
+      <section id="view-patients" class="cp-view">
+        <div class="cp-card overflow-hidden">
+          <div class="p-3 p-md-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div class="d-flex flex-wrap gap-2 flex-grow-1">
+              <input type="text" id="patientSearch" class="form-control form-control-sm" style="max-width:250px;" placeholder="Search patient name or MRN...">
+              <select id="patientStatusFilter" class="form-select form-select-sm" style="max-width:170px;">
+                <option value="">All Statuses</option>
+                <option>Admitted</option>
+                <option>Critical</option>
+                <option>Outpatient</option>
+                <option>Discharged</option>
+              </select>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <span class="small text-muted tabular-nums" id="patientCount">0 patients</span>
+              <button type="button" class="btn btn-teal btn-sm" data-bs-toggle="modal" data-bs-target="#addPatientModal">
+                <i class="bi bi-person-plus me-1"></i>Add Patient
+              </button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table cp-table">
+              <thead>
+                <tr>
+                  <th>MRN ID</th>
+                  <th>Patient</th>
+                  <th>Care Team</th>
+                  <th>Room / Bed</th>
+                  <th>Admitted</th>
+                  <th>Status</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="patientTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: Doctors -->
+      <section id="view-doctors" class="cp-view">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+          <select id="dashDocDeptFilter" class="form-select form-select-sm" style="max-width:220px;"></select>
+          <span class="small text-muted">Click <strong>Cycle Status</strong> to rotate shift availability in real time.</span>
+        </div>
+        <div class="row g-3" id="dashDoctorsGrid"></div>
+      </section>
+
+      <!-- VIEW: Beds -->
+      <section id="view-beds" class="cp-view">
+        <div class="cp-card p-4 mb-4">
+          <div class="row align-items-center g-3">
+            <div class="col-md-5">
+              <div class="d-flex justify-content-between small mb-1">
+                <span class="fw-semibold text-dark">Overall Bed Occupancy</span>
+                <span class="fw-bold text-navy tabular-nums" id="bedOccupancyPct">0%</span>
+              </div>
+              <div class="progress" style="height:10px;">
+                <div class="progress-bar bg-teal" id="bedOccupancyBar" style="width:0%; background-color:var(--cp-teal);"></div>
+              </div>
+            </div>
+            <div class="col-md-4 d-flex gap-3 small justify-content-md-center">
+              <span><strong class="text-success tabular-nums" id="bedSummaryAvailable">0</strong> Available</span>
+              <span><strong class="text-danger tabular-nums" id="bedSummaryOccupied">0</strong> Occupied</span>
+              <span><strong class="text-warning tabular-nums" id="bedSummaryCleaning">0</strong> Cleaning</span>
+            </div>
+            <div class="col-md-3 text-md-end">
+              <select id="bedWardFilter" class="form-select form-select-sm d-inline-block" style="max-width:200px;"></select>
+            </div>
+          </div>
+        </div>
+        <div class="cp-card p-4" id="bedGridContainer"></div>
+      </section>
+
+      <!-- VIEW: Billing -->
+      <section id="view-billing" class="cp-view">
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <div class="cp-kpi-card d-flex justify-content-between align-items-center">
+              <div>
+                <div class="small text-muted">Total Collected (Paid)</div>
+                <div class="cp-kpi-value text-success tabular-nums" id="billingPaidTotal">$0.00</div>
+              </div>
+              <span class="cp-icon-box cp-icon-success"><i class="bi bi-check-circle-fill"></i></span>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="cp-kpi-card d-flex justify-content-between align-items-center">
+              <div>
+                <div class="small text-muted">Outstanding (Pending / Overdue)</div>
+                <div class="cp-kpi-value text-warning tabular-nums" id="billingPendingTotal">$0.00</div>
+              </div>
+              <span class="cp-icon-box cp-icon-warning"><i class="bi bi-hourglass-split"></i></span>
+            </div>
+          </div>
+        </div>
+        <div class="cp-card overflow-hidden">
+          <div class="p-3 p-md-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div class="d-flex flex-wrap gap-2">
+              <input type="text" id="billingSearch" class="form-control form-control-sm" style="max-width:240px;" placeholder="Search invoice or patient...">
+              <select id="billingStatusFilter" class="form-select form-select-sm" style="max-width:160px;">
+                <option value="">All Statuses</option>
+                <option>Paid</option>
+                <option>Pending</option>
+                <option>Overdue</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-teal btn-sm" data-bs-toggle="modal" data-bs-target="#addInvoiceModal">
+              <i class="bi bi-plus-lg me-1"></i>Create Invoice
+            </button>
+          </div>
+          <div class="table-responsive">
+            <table class="table cp-table">
+              <thead>
+                <tr>
+                  <th>Invoice #</th>
+                  <th>Patient</th>
+                  <th>Department</th>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="billingTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: Inventory -->
+      <section id="view-inventory" class="cp-view">
+        <div class="cp-card overflow-hidden">
+          <div class="p-3 p-md-4 border-bottom d-flex justify-content-between align-items-center">
+            <h2 class="h6 fw-bold mb-0">Medical Supplies &amp; Pharmacy Stock</h2>
+            <span class="cp-badge cp-badge-danger" id="inventoryLowCount">0 items low stock</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table cp-table">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Item &amp; Category</th>
+                  <th>Stock Level</th>
+                  <th>Status</th>
+                  <th class="text-end">Action</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal: New Appointment -->
+  <div class="modal fade" id="dashApptModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow-lg">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold">Schedule Appointment</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="dashApptForm" class="needs-validation" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6"><label for="daPatientName" class="form-label">Patient Name *</label><input type="text" id="daPatientName" class="form-control" required></div>
+              <div class="col-md-6"><label for="daPhone" class="form-label">Phone *</label><input type="tel" id="daPhone" class="form-control" required></div>
+              <div class="col-md-6"><label for="daDepartment" class="form-label">Department</label><select id="daDepartment" class="form-select"></select></div>
+              <div class="col-md-6"><label for="daDoctor" class="form-label">Doctor</label><select id="daDoctor" class="form-select"></select></div>
+              <div class="col-md-6"><label for="daDate" class="form-label">Date *</label><input type="date" id="daDate" class="form-control" required></div>
+              <div class="col-md-6">
+                <label for="daTime" class="form-label">Time *</label>
+                <select id="daTime" class="form-select" required>
+                  <option>09:00 AM</option>
+                  <option>10:30 AM</option>
+                  <option>12:00 PM</option>
+                  <option>02:30 PM</option>
+                  <option>04:00 PM</option>
+                </select>
+              </div>
+              <div class="col-12"><label for="daReason" class="form-label">Reason</label><input type="text" id="daReason" class="form-control" placeholder="Follow-up, screening..."></div>
+            </div>
+            <button type="submit" class="btn btn-teal w-100 mt-4">Save &amp; Confirm</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Patient -->
+  <div class="modal fade" id="addPatientModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 rounded-4 shadow-lg">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold">Register New Patient</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="addPatientForm" class="needs-validation" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6"><label for="npName" class="form-label">Full Name *</label><input type="text" id="npName" class="form-control" required></div>
+              <div class="col-md-2"><label for="npAge" class="form-label">Age *</label><input type="number" id="npAge" min="0" max="120" class="form-control" required></div>
+              <div class="col-md-2"><label for="npGender" class="form-label">Gender</label><select id="npGender" class="form-select"><option>Male</option><option>Female</option><option>Other</option></select></div>
+              <div class="col-md-2"><label for="npBlood" class="form-label">Blood</label><select id="npBlood" class="form-select"><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></div>
+              <div class="col-md-6"><label for="npPhone" class="form-label">Phone *</label><input type="tel" id="npPhone" class="form-control" required></div>
+              <div class="col-md-6"><label for="npEmail" class="form-label">Email</label><input type="email" id="npEmail" class="form-control"></div>
+              <div class="col-md-6"><label for="npDepartment" class="form-label">Department</label><select id="npDepartment" class="form-select"></select></div>
+              <div class="col-md-6"><label for="npDoctor" class="form-label">Assigned Doctor</label><select id="npDoctor" class="form-select"></select></div>
+              <div class="col-md-6"><label for="npRoom" class="form-label">Room / Bed</label><input type="text" id="npRoom" class="form-control" placeholder="e.g. GEN-202 or OPD"></div>
+              <div class="col-md-6"><label for="npStatus" class="form-label">Admission Status</label><select id="npStatus" class="form-select"><option>Admitted</option><option>Outpatient</option><option>Critical</option></select></div>
+            </div>
+            <button type="submit" class="btn btn-teal w-100 mt-4">Add Patient Record</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Patient Detail -->
+  <div class="modal fade" id="patientDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow-lg">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold">Patient Profile</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4" id="patientDetailBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Invoice -->
+  <div class="modal fade" id="addInvoiceModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow-lg">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold">Create Invoice</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="addInvoiceForm" class="needs-validation" novalidate>
+            <div class="row g-3">
+              <div class="col-12"><label for="invPatient" class="form-label">Patient Name *</label><input type="text" id="invPatient" class="form-control" required></div>
+              <div class="col-12"><label for="invDepartment" class="form-label">Department</label><select id="invDepartment" class="form-select"></select></div>
+              <div class="col-12"><label for="invDesc" class="form-label">Service / Line Item *</label><input type="text" id="invDesc" class="form-control" required placeholder="e.g. Lab Panel & Consultation"></div>
+              <div class="col-4"><label for="invQty" class="form-label">Qty *</label><input type="number" id="invQty" min="1" value="1" class="form-control" required></div>
+              <div class="col-4"><label for="invPrice" class="form-label">Price ($) *</label><input type="number" id="invPrice" min="1" step="0.01" class="form-control" required></div>
+              <div class="col-4"><label for="invStatus" class="form-label">Status</label><select id="invStatus" class="form-select"><option>Pending</option><option>Paid</option></select></div>
+            </div>
+            <button type="submit" class="btn btn-teal w-100 mt-4">Generate Invoice</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Printable Invoice Preview -->
+  <div class="modal fade" id="invoicePrintModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 rounded-4 shadow-lg">
+        <div class="modal-header border-bottom no-print">
+          <h5 class="modal-title fw-bold">Invoice Preview</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4" id="printableInvoice"></div>
+        <div class="modal-footer border-top no-print">
+          <button type="button" class="btn btn-outline-navy" data-bs-dismiss="modal">Close</button>
+          <button type="button" id="btnPrintInvoice" class="btn btn-teal"><i class="bi bi-printer me-1"></i>Print Invoice</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
